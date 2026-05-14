@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>بورتفوليو القسم</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Cairo',sans-serif;
+    background:#eef2f7;
+    min-height:100vh;
+    color:#1e293b;
+}
+
+/* MAIN */
+
+.container{
+    width:100%;
+    min-height:100vh;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+/* CARD */
+
+.card{
+    flex:1;
+    background:white;
+    border-radius:32px;
+    overflow:hidden;
+    display:grid;
+    grid-template-columns:35% 65%;
+    box-shadow:0 12px 40px rgba(0,0,0,0.08);
+    min-height:620px;
+}
+
+/* LEFT */
+
+.left{
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:0.4s;
+}
+
+.left::before{
+    content:"";
+    position:absolute;
+    width:320px;
+    height:320px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.15);
+}
+
+.avatar{
+    width:210px;
+    height:210px;
+    border-radius:50%;
+    background:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:85px;
+    font-weight:800;
+    z-index:2;
+    transition:0.4s;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* RIGHT */
+
+.right{
+    padding:55px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.badge{
+    width:fit-content;
+    padding:8px 18px;
+    border-radius:100px;
+    background:#dbeafe;
+    color:#2563eb;
+    font-size:14px;
+    font-weight:700;
+    margin-bottom:22px;
+}
+
+.name{
+    font-size:55px;
+    font-weight:800;
+    margin-bottom:10px;
+}
+
+.job{
+    font-size:24px;
+    font-weight:700;
+    margin-bottom:24px;
+}
+
+.desc{
+    font-size:17px;
+    line-height:2;
+    color:#475569;
+    margin-bottom:30px;
+    max-width:760px;
+}
+
+/* SKILLS */
+
+.skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+.skill{
+    padding:10px 16px;
+    border-radius:14px;
+    background:#f1f5f9;
+    font-size:14px;
+    font-weight:600;
+}
+
+/* TABS */
+
+.tabs{
+    background:white;
+    border-radius:20px;
+    padding:15px;
+    display:flex;
+    gap:12px;
+    overflow-x:auto;
+    box-shadow:0 8px 20px rgba(0,0,0,0.06);
+}
+
+.tabs::-webkit-scrollbar{
+    height:5px;
+}
+
+.tabs::-webkit-scrollbar-thumb{
+    background:#cbd5e1;
+    border-radius:20px;
+}
+
+.tab{
+    border:none;
+    padding:12px 18px;
+    border-radius:14px;
+    background:#f1f5f9;
+    color:#334155;
+    cursor:pointer;
+    flex-shrink:0;
+    font-family:'Cairo',sans-serif;
+    transition:0.3s;
+}
+
+.tab:hover{
+    transform:translateY(-2px);
+}
+
+.tab.active{
+    color:white;
+    font-weight:700;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+    .card{
+        grid-template-columns:1fr;
+    }
+
+    .left{
+        min-height:280px;
+    }
+
+    .right{
+        padding:35px 25px;
+        text-align:center;
+        align-items:center;
+    }
+
+    .avatar{
+        width:160px;
+        height:160px;
+        font-size:65px;
+    }
+
+    .name{
+        font-size:38px;
+    }
+
+    .job{
+        font-size:18px;
+    }
+
+    .desc{
+        font-size:15px;
+    }
+
+    .skills{
+        justify-content:center;
+    }
+
+}
+
+@media(max-width:500px){
+
+    .container{
+        padding:12px;
+    }
+
+    .card{
+        border-radius:24px;
+    }
+
+    .avatar{
+        width:130px;
+        height:130px;
+        font-size:50px;
+    }
+
+    .name{
+        font-size:30px;
+    }
+
+    .desc{
+        font-size:14px;
+        line-height:1.9;
+    }
+
+    .tab{
+        padding:10px 14px;
+        font-size:13px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<div class="left" id="left">
+<div class="avatar" id="avatar">خ</div>
+</div>
+
+<div class="right">
+
+<div class="badge">
+قسم الثانية إعدادي
+</div>
+
+<div class="name" id="name">
+خديجة أورغان
+</div>
+
+<div class="job" id="job">
+متفوقة ورسامة 🎨
+</div>
+
+<div class="desc" id="desc">
+خديجة متفوقة في جميع المواد الدراسية، وتحب الرسم أيضاً وتمتلك موهبة جميلة في التصميم والألوان.
+</div>
+
+<div class="skills" id="skills"></div>
+
+</div>
+
+</div>
+
+<div class="tabs" id="tabs"></div>
+
+</div>
+
+<script>
+
+const people = [
+
+{
+name:"خديجة أورغان",
+letter:"خ",
+job:"متفوقة ورسامة 🎨",
+desc:"خديجة متفوقة في جميع المواد الدراسية، وتحب الرسم أيضاً وتمتلك موهبة جميلة في التصميم والألوان.",
+skills:["الرسم","الدراسة","الإبداع"],
+color:"#ec4899",
+light:"#fce7f3"
+},
+
+{
+name:"ياسر بخشيش",
+letter:"ي",
+job:"المبرمج الوحيد في الفريق 💻",
+desc:"ياسر يحب البرمجة وصناعة المواقع الحديثة، دائماً يفكر في أفكار جديدة ويحب تطوير المشاريع.",
+skills:["HTML","CSS","JavaScript"],
+color:"#2563eb",
+light:"#dbeafe"
+},
+
+{
+name:"ادم استيف",
+letter:"أ",
+job:"هادئ ومحترف ⚡",
+desc:"آدم لا يحب الكلام الكثير، غالباً يبقى هادئاً ويركز على ما يفعله.",
+skills:["الهدوء","التركيز","التكنولوجيا"],
+color:"#22c55e",
+light:"#dcfce7"
+},
+
+{
+name:"زينب هاهو",
+letter:"ز",
+job:"خجولة ولطيفة 🌸",
+desc:"زينب خجولة ولا تتحدث كثيراً مع الآخرين إلا مع أقرب أصدقائها.",
+skills:["الهدوء","الرسم","الاحترام"],
+color:"#a855f7",
+light:"#f3e8ff"
+},
+
+{
+name:"ماهر يونس",
+letter:"م",
+job:"عاشق الرياضة ⚽",
+desc:"ماهر يحب الرياضة كثيراً وخاصة كرة القدم ويتميز بالحماس.",
+skills:["كرة القدم","الرياضة","النشاط"],
+color:"#eab308",
+light:"#fef9c3"
+},
+
+{
+name:"يونس بو عبيد",
+letter:"ي",
+job:"لاعب ألعاب التصويب 🎮",
+desc:"يونس يحب ألعاب التصويب والألعاب الحماسية بشكل كبير.",
+skills:["الألعاب","التصويب","المرح"],
+color:"#06b6d4",
+light:"#cffafe"
+},
+
+{
+name:"فاطمة الزهراء الناجي",
+letter:"ف",
+job:"محبة للجميع 💖",
+desc:"فاطمة كثيرة الكلام وتحب الجميع وتتعامل بلطف مع كل من في القسم.",
+skills:["التواصل","المرح","الاحترام"],
+color:"#f97316",
+light:"#ffedd5"
+},
+
+{
+name:"كريمة العدناني",
+letter:"ك",
+job:"ملكة التعليقات 😂",
+desc:"كريمة تتحدث كثيراً جداً ودائماً لديها تعليق على كل شخص في القسم.",
+skills:["الكلام","المرح","الطاقة"],
+color:"#3b82f6",
+light:"#dbeafe"
+},
+
+{
+name:"خلوقي ادم",
+letter:"خ",
+job:"ملك التترول 😅",
+desc:"آدم يحب التترول والضحك على أصدقائه بطريقة مضحكة.",
+skills:["المرح","التترول","الضحك"],
+color:"#f43f5e",
+light:"#ffe4e6"
+},
+
+{
+name:"محمد تيعزا",
+letter:"م",
+job:"قوي ويحب الرياضة 💪",
+desc:"محمد قوي بدنياً ويحب الرياضة والتحديات.",
+skills:["القوة","الرياضة","الحماس"],
+color:"#10b981",
+light:"#d1fae5"
+},
+
+{
+name:"سارة بو مهدي",
+letter:"س",
+job:"اجتماعية ومحبوبة 🌟",
+desc:"سارة تحب التحدث مع الجميع وتحب تكوين الصداقات.",
+skills:["التواصل","المرح","الصداقة"],
+color:"#ec4899",
+light:"#fce7f3"
+},
+
+{
+name:"خليل العلوي",
+letter:"خ",
+job:"محب علوم الحاسوب 💻",
+desc:"خليل يحب علوم الحاسوب والتكنولوجيا والأجهزة.",
+skills:["الحاسوب","التكنولوجيا","البرامج"],
+color:"#6366f1",
+light:"#e0e7ff"
+},
+
+{
+name:"نزار جبارة",
+letter:"ن",
+job:"اجتماعي مع الجميع 😄",
+desc:"نزار يتحدث كثيراً مع الجميع حتى مع الأساتذة.",
+skills:["التواصل","الثقة","المرح"],
+color:"#14b8a6",
+light:"#ccfbf1"
+},
+
+{
+name:"أسيل فولان",
+letter:"س",
+job:"طويل ومضحك 😆",
+desc:"أسيل طويل القامة لكنه مرح ومضحك ويتحدث كثيراً.",
+skills:["المرح","الكلام","الضحك"],
+color:"#8b5cf6",
+light:"#ede9fe"
+},
+
+{
+name:"عبد الرحمان اوشيب",
+letter:"ع",
+job:"مساعد القسم 🤝",
+desc:"عبد الرحمان كثير الكلام لكنه شخص مساعد جداً مع زملائه.",
+skills:["المساعدة","المرح","التواصل"],
+color:"#ef4444",
+light:"#fee2e2"
+},
+
+{
+name:"عبد الحميد بودكيك",
+letter:"ع",
+job:"الأكثر كلاماً 😅",
+desc:"عبد الحميد أكثر شخص يتحدث في القسم ويحب الكلام على الناس كثيراً.",
+skills:["الكلام","المرح","الطاقة"],
+color:"#0ea5e9",
+light:"#e0f2fe"
+},
+
+{
+name:"زكرياء حمداوي",
+letter:"ز",
+job:"خبير الفرنسية 🇫🇷",
+desc:"زكرياء يحب إظهار مهاراته في اللغة الفرنسية ويتقنها جيداً.",
+skills:["الفرنسية","الثقة","الدراسة"],
+color:"#f59e0b",
+light:"#fef3c7"
+},
+
+{
+name:"زكرياء بن عدو",
+letter:"ز",
+job:"عاشق الرياضيات ⚽",
+desc:"زكرياء يحب الرياضيات كثيراً ويحب كرة القدم أيضاً.",
+skills:["الرياضيات","كرة القدم","الذكاء"],
+color:"#7c3aed",
+light:"#ede9fe"
+},
+
+{
+name:"جواد أوبلا",
+letter:"ج",
+job:"لاعب كرة يد ⚽",
+desc:"جواد يحب كرة اليد وكرة القدم لكنه يكره الفرنسية.",
+skills:["كرة اليد","كرة القدم","الرياضة"],
+color:"#16a34a",
+light:"#dcfce7"
+},
+
+{
+name:"معاد ريحاني",
+letter:"م",
+job:"هادئ داخل القسم 🤫",
+desc:"معاد كثير الكلام خارج القسم لكن داخل القسم هادئ ولا يتحدث مع أحد تقريباً.",
+skills:["الهدوء","المرح","الاحترام"],
+color:"#0ea5e9",
+light:"#e0f2fe"
+},
+
+{
+name:"معاد واعل",
+letter:"م",
+job:"ملك المشي 😂",
+desc:"معاد يحب المشي داخل القسم والضحك كثيراً.",
+skills:["الضحك","الحركة","المرح"],
+color:"#f97316",
+light:"#ffedd5"
+},
+
+{
+name:"ياسر حنيدة",
+letter:"ي",
+job:"رسام القسم ✏️",
+desc:"ياسر يحب الرسم داخل القسم وهو شخص محترم وهادئ.",
+skills:["الرسم","الاحترام","الإبداع"],
+color:"#22c55e",
+light:"#dcfce7"
+},
+
+{
+name:"ياسين أبيضار",
+letter:"ي",
+job:"محترف ألعاب التصويب 🎯",
+desc:"ياسين يحب ألعاب التصويب ويتحدث فقط مع التلميذ الذي يجلس خلفه.",
+skills:["الألعاب","التصويب","الهدوء"],
+color:"#2563eb",
+light:"#dbeafe"
+},
+
+{
+name:"ادم بنا",
+letter:"أ",
+job:"هادئ ومحترم 🌙",
+desc:"آدم هادئ ومحترم ويتجنب المشاكل داخل القسم.",
+skills:["الهدوء","الاحترام","التركيز"],
+color:"#f43f5e",
+light:"#ffe4e6"
+}
+
+];
+
+const avatar = document.getElementById("avatar");
+const nameEl = document.getElementById("name");
+const jobEl = document.getElementById("job");
+const descEl = document.getElementById("desc");
+const skillsEl = document.getElementById("skills");
+const tabs = document.getElementById("tabs");
+const left = document.getElementById("left");
+
+let current = 0;
+
+function showPerson(person){
+
+avatar.textContent = person.letter;
+
+avatar.style.color = person.color;
+
+left.style.background = person.color;
+
+jobEl.style.color = person.color;
+
+nameEl.textContent = person.name;
+jobEl.textContent = person.job;
+descEl.textContent = person.desc;
+
+skillsEl.innerHTML = "";
+
+person.skills.forEach(skill=>{
+
+const div = document.createElement("div");
+
+div.className = "skill";
+
+div.textContent = skill;
+
+skillsEl.appendChild(div);
+
+});
+
+document.querySelectorAll(".tab").forEach((tab,i)=>{
+
+if(i===current){
+
+tab.classList.add("active");
+tab.style.background = person.color;
+
+}else{
+
+tab.classList.remove("active");
+tab.style.background = "#f1f5f9";
+
+}
+
+});
+
+}
+
+people.forEach((person,index)=>{
+
+const btn = document.createElement("button");
+
+btn.className = "tab";
+
+btn.textContent = person.name;
+
+btn.onclick = ()=>{
+
+current = index;
+
+showPerson(person);
+
+};
+
+tabs.appendChild(btn);
+
+});
+
+showPerson(people[0]);
+
+</script>
+
+</body>
+</html>
